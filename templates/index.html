@@ -1,24 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Рекомендация - KinoMood</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
-<body>
-    <h1>ROCKOMNADZOR Site</h1>  
-    <form method="post">
-        <label for="message">что заблокировать?</label><br>
-        <textarea name="message" id="message"></textarea>
-        <button type="submit">Отправить</button>
-    </form>
-
-    {% if recommendation %}
-    <div>
-        <h3>Рекомендация</h3>
-        <p>{{ recommendation }}</p>
+<body class="{{ mood_class }}">
+    <div class="container">
+        <div class="card result-card">
+            <a href="{{ url_for('index') }}" class="back-link">← Назад</a>
+            
+            <div class="mood-indicator">
+                <div class="mood-emoji">
+                    {% if 'positive' in mood_class %}🌟
+                    {% elif 'negative' in mood_class %}💙
+                    {% else %}🌙
+                    {% endif %}
+                </div>
+                <h2>{{ mood_text }}</h2>
+            </div>
+            
+            <div class="recommendation-box">
+                <div class="rec-label">🎬 Рекомендация</div>
+                <div class="rec-text">{{ recommendation }}</div>
+            </div>
+            
+            <div class="actions">
+                <!-- Исправленная кнопка -->
+                <a href="{{ url_for('index') }}" class="btn-primary retry-btn">
+                    <span>Попробовать ещё</span>
+                </a>
+            </div>
+        </div>
     </div>
-    {% endif %}     
+    
+    <script>
+        // Плавное появление карточки
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.querySelector('.result-card');
+            if (card) {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                requestAnimationFrame(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                });
+            }
+        });
+    </script>
 </body>
 </html>
